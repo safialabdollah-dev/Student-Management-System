@@ -10,7 +10,19 @@ $basePath = "../";
 // Search
 $search = trim($_GET['search'] ?? '');
 
+// Success messages
+$successMessages = [
+    'created' => 'Student added successfully!',
+    'updated' => 'Student updated successfully!',
+    'deleted' => 'Student deleted successfully!'
+];
+
+$success = $_GET['success'] ?? '';
+$successMessage = $successMessages[$success] ?? null;
+
+// Search query
 if ($search !== '') {
+
     $stmt = $pdo->prepare("
         SELECT *
         FROM students
@@ -21,7 +33,9 @@ if ($search !== '') {
 
     $keyword = "%{$search}%";
     $stmt->execute([$keyword, $keyword]);
+
 } else {
+
     $stmt = $pdo->query("
         SELECT *
         FROM students
@@ -43,10 +57,17 @@ require_once "../includes/sidebar.php";
         <p>Manage all registered students.</p>
     </div>
 
+    <?php if ($successMessage): ?>
+        <div class="success-message">
+            <?= e($successMessage) ?>
+        </div>
+    <?php endif; ?>
+
     <!-- Search and Add Student -->
     <div class="table-actions">
 
         <form method="GET" action="index.php">
+
             <input
                 type="text"
                 name="search"
@@ -55,6 +76,7 @@ require_once "../includes/sidebar.php";
             >
 
             <button type="submit">Search</button>
+
         </form>
 
         <a href="create.php" class="btn-primary">
@@ -138,6 +160,7 @@ require_once "../includes/sidebar.php";
                                         name="id"
                                         value="<?= (int)$student['id'] ?>"
                                     >
+
                                     <input
                                         type="hidden"
                                         name="csrf_token"
@@ -178,3 +201,4 @@ require_once "../includes/sidebar.php";
 </main>
 
 <?php require_once "../includes/footer.php"; ?>
+

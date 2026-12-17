@@ -93,6 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
 
         } catch (PDOException $e) {
+
             if ($e->getCode() === '23000') {
                 $errors[] = "Student code or email already exists.";
             } else {
@@ -141,38 +142,49 @@ require_once "../includes/header.php";
 
                 <div class="form-group">
                     <label>Student Code *</label>
-                    <input name="student_code" required
-                           value="<?= e($student['student_code']) ?>">
+                    <input
+                        name="student_code"
+                        required
+                        value="<?= e($student['student_code']) ?>">
                 </div>
+
                 <div class="form-group">
                     <label>Full Name *</label>
-                    <input name="full_name" required
-                           value="<?= e($student['full_name']) ?>">
+                    <input
+                        name="full_name"
+                        required
+                        value="<?= e($student['full_name']) ?>">
                 </div>
 
                 <div class="form-group">
                     <label>Email</label>
-                    <input type="email" name="email"
-                           value="<?= e($student['email'] ?? '') ?>">
+                    <input
+                        type="email"
+                        name="email"
+                        value="<?= e($student['email'] ?? '') ?>">
                 </div>
 
                 <div class="form-group">
                     <label>Phone</label>
-                    <input name="phone"
-                           value="<?= e($student['phone'] ?? '') ?>">
+                    <input
+                        name="phone"
+                        value="<?= e($student['phone'] ?? '') ?>">
                 </div>
 
                 <div class="form-group">
                     <label>Major *</label>
-                    <input name="major" required
-                           value="<?= e($student['major']) ?>">
+                    <input
+                        name="major"
+                        required
+                        value="<?= e($student['major']) ?>">
                 </div>
 
                 <div class="form-group">
                     <label>Academic Year *</label>
                     <select name="academic_year" required>
                         <?php for ($i = 1; $i <= 8; $i++): ?>
-                            <option value="<?= $i ?>"
+                            <option
+                                value="<?= $i ?>"
                                 <?= (string)$student['academic_year'] === (string)$i ? 'selected' : '' ?>>
                                 Year <?= $i ?>
                             </option>
@@ -183,14 +195,24 @@ require_once "../includes/header.php";
                 <div class="form-group">
                     <label>Status</label>
                     <select name="status">
-                        <option value="Active" <?= $student['status'] === 'Active' ? 'selected' : '' ?>>Active</option>
-                        <option value="Inactive" <?= $student['status'] === 'Inactive' ? 'selected' : '' ?>>Inactive</option>
+                        <option value="Active" <?= $student['status'] === 'Active' ? 'selected' : '' ?>>
+                            Active
+                        </option>
+
+                        <option value="Inactive" <?= $student['status'] === 'Inactive' ? 'selected' : '' ?>>
+                            Inactive
+                        </option>
                     </select>
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="primary-btn">Update Student</button>
-                    <a href="index.php" class="cancel-btn">Cancel</a>
+                    <button type="submit" class="primary-btn">
+                        Update Student
+                    </button>
+
+                    <a href="index.php" class="cancel-btn">
+                        Cancel
+                    </a>
                 </div>
 
             </form>
